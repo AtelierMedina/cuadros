@@ -1,15 +1,92 @@
 <!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cuadros</title>
-<style>body{font-family:system-ui,sans-serif;margin:0;padding:3rem 1.5rem;text-align:center;background:#faf7f2;color:#222}h1{font-size:3rem;margin:0 0 1rem}p{font-size:1.2rem}</style>
-</head>
-<body>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arlen — Cuadros en venta</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;background:#14100d;color:#f5ead9}
+header{padding:28px 20px;text-align:center;background:radial-gradient(circle at 50% 0,#5a3b22,#14100d 65%)}
+h1{font-size:42px;margin:0;letter-spacing:2px}.sub{color:#d8c3a5;font-family:Arial}
+.links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+a.btn,button{background:#c9974f;color:#1d140b;border:0;border-radius:999px;padding:11px 18px;font-weight:bold;text-decoration:none;cursor:pointer;font-family:Arial}
+main{max-width:1180px;margin:auto;padding:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:#211912;border:1px solid #4a3826;border-radius:18px;overflow:hidden;box-shadow:0 12px 30px #0008}
+.art{height:280px;position:relative;background-size:cover;background-position:center}
+.badge{position:absolute;top:12px;left:12px;background:#000c;color:#ffd98a;padding:6px 10px;border-radius:999px;font:12px Arial}
+.sold{position:absolute;inset:auto 12px 12px auto;background:#a33;color:white;padding:6px 10px;border-radius:999px;font:12px Arial}
+.info{padding:16px}.price{font-size:24px;color:#ffd98a}.desc{color:#d8c3a5;font-family:Arial;line-height:1.45}
+.admin{display:none;background:#fff8ec;color:#24180f;border-radius:18px;padding:20px;margin:24px 0;font-family:Arial}
+.admin.open{display:block}label{display:block;margin:12px 0 5px;font-weight:bold}
+input,textarea,select{width:100%;padding:11px;border:1px solid #cbb894;border-radius:10px;font-size:16px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:650px){.row{grid-template-columns:1fr}h1{font-size:34px}}
+.small{font-size:13px;color:#6b5842}.danger{background:#a33;color:white}.ghost{background:#eadfc9}
+footer{text-align:center;padding:28px;color:#bfa887;font-family:Arial}
+</style></head><body>
+<header><h1>ARLEN</h1><p class="sub">Cuadros originales en venta · Arte hecho a mano</p>
+<div class="links"><a class="btn" id="yt" target="_blank">▶ YouTube</a><a class="btn" id="wa" target="_blank">💬 WhatsApp</a><a class="btn" id="fb" target="_blank">f Facebook</a><button onclick="toggleAdmin()">Panel de Arlen</button></div></header>
 <main>
-<h1>Cuadros</h1>
-<p>Bienvenido a la galería de cuadros de Atelier Medina.</p>
-</main>
-</body>
-</html>
+<section class="admin" id="admin"><h2>Panel de administrador</h2>
+<p class="small">Panel conectado a Supabase (proyecto de Arlen, aparte de NovelaYa). Arlen entra con su correo y contraseña; lo que guarde aquí lo ve todo el mundo en la página.</p>
+<div id="loginBox"><div class="row"><div><label>Correo de Arlen</label><input id="adminEmail" type="email" placeholder="correo de Arlen"></div>
+<div><label>Contraseña</label><input id="adminPass" type="password" placeholder="Su contraseña"></div></div>
+<p><button onclick="login()">Entrar al panel</button> <button class="ghost" onclick="logout()">Cerrar sesión</button> <span class="small" id="loginState"></span></p></div>
+<div class="row"><div><label>Título del cuadro</label><input id="title" placeholder="Ej. Atardecer en el valle"></div>
+<div><label>Precio</label><input id="price" placeholder="Ej. 120 USD"></div></div>
+<label>Descripción / tamaño / técnica</label><textarea id="desc" rows="3" placeholder="Óleo sobre lienzo, 60 × 80 cm…"></textarea>
+<label>Foto del cuadro</label><input id="photo" type="file" accept="image/*">
+<label>Estado</label><select id="status"><option value="venta">En venta</option><option value="vendido">Vendido</option></select>
+<p><button onclick="addPainting()">Guardar cuadro</button> <button class="ghost" onclick="resetExamples()">Volver a ejemplos</button></p>
+<hr><h3>Enlaces de Arlen</h3>
+<label>YouTube</label><input id="ytInput" placeholder="https://youtube.com/@...">
+<label>WhatsApp (número con código de país)</label><input id="waInput" placeholder="53...">
+<label>Facebook</label><input id="fbInput" placeholder="https://facebook.com/...">
+<p><button onclick="saveLinks()">Guardar enlaces</button></p>
+<div id="adminList"></div></section>
+<section class="grid" id="grid"></section></main>
+<footer>Para comprar un cuadro, escríbele directo a Arlen por WhatsApp.</footer>
+<script>
+// ===== Configuración Supabase de Arlen (proyecto APARTE, no es NovelaYa) =====
+const SUPABASE_URL='https://yhsxqxyviudlwhepiiyu.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_tPhAjDQMIdzsYNKud6yjig_I-H194iW';
+const examples=[
+{title:'Atardecer dorado',price:'120 USD',desc:'Cuadro de ejemplo. Óleo sobre lienzo, 60 × 80 cm.',status:'venta',example:true,img:'',bg:'linear-gradient(160deg,#f6c453,#b84a2b 55%,#31204a)'},
+{title:'Mar en calma',price:'95 USD',desc:'Cuadro de ejemplo. Acrílico sobre lienzo, 50 × 70 cm.',status:'venta',example:true,img:'',bg:'linear-gradient(160deg,#9be7ff,#2477a6 55%,#12365d)'},
+{title:'Campo verde',price:'80 USD',desc:'Cuadro de ejemplo. Óleo sobre lienzo, 45 × 60 cm.',status:'vendido',example:true,img:'',bg:'linear-gradient(160deg,#d7f59a,#4d8f3a 55%,#17351f)'},
+{title:'Rostro en sombra',price:'150 USD',desc:'Cuadro de ejemplo. Técnica mixta, 70 × 90 cm.',status:'venta',example:true,img:'',bg:'radial-gradient(circle at 50% 35%,#e8c39a,#7a4a2d 45%,#1d130d 75%)'}];
+let paintings=examples, links={}, session=JSON.parse(localStorage.getItem('arlen_sesion')||'null');
+const configured=()=>!!SUPABASE_ANON_KEY;
+function headers(auth){const h={'apikey':SUPABASE_ANON_KEY,'Content-Type':'application/json'};if(auth&&session)h.Authorization='Bearer '+session.access_token;else h.Authorization='Bearer '+SUPABASE_ANON_KEY;return h}
+async function api(path,opts={},auth=false){const r=await fetch(SUPABASE_URL+path,{...opts,headers:{...headers(auth),...(opts.headers||{})}});const t=await r.text();let d=null;try{d=t?JSON.parse(t):null}catch(e){}if(!r.ok)throw new Error((d&&(d.message||d.msg||d.error_description))||('Error '+r.status));return d}
+async function load(){
+ if(!configured()){loginState.textContent='Falta pegar la clave pública de Supabase en la página (ver README). Se muestran ejemplos.';render();return}
+ try{
+  const rows=await api('/rest/v1/cuadros?select=*&order=created_at.desc');
+  if(Array.isArray(rows))paintings=rows.map(r=>({id:r.id,title:r.titulo,price:r.precio,desc:r.descripcion||'',status:r.estado,example:!!r.ejemplo,img:r.imagen_url||'',bg:'linear-gradient(160deg,#c9974f,#5a3b22)'}));
+  const lk=await api('/rest/v1/enlaces?select=*&id=eq.1');
+  if(lk&&lk[0])links={yt:lk[0].youtube||'',wa:lk[0].whatsapp||'',fb:lk[0].facebook||''};
+ }catch(e){console.warn(e)}
+ render();
+}
+function render(){
+ yt.href=links.yt||'#';fb.href=links.fb||'#';wa.href=links.wa?('https://wa.me/'+links.wa.replace(/\D/g,'')):'#';
+ ytInput.value=links.yt||'';waInput.value=links.wa||'';fbInput.value=links.fb||'';
+ if(session)loginState.textContent='Sesión abierta: '+(session.user?.email||'Arlen');
+ grid.innerHTML=paintings.map(p=>`<article class="card"><div class="art" style="background:${p.img?`url('${p.img}') center/cover`:p.bg}">${p.example?'<span class="badge">EJEMPLO</span>':''}${p.status==='vendido'?'<span class="sold">VENDIDO</span>':''}</div><div class="info"><h2>${escapeHtml(p.title)}</h2><div class="price">${escapeHtml(p.price)}</div><p class="desc">${escapeHtml(p.desc)}</p><a class="btn" target="_blank" href="${wa.href}?text=${encodeURIComponent('Hola Arlen, me interesa el cuadro '+p.title)}">Preguntar por WhatsApp</a></div></article>`).join('');
+ adminList.innerHTML='<h3>Cuadros guardados</h3>'+paintings.map(p=>`<p>${escapeHtml(p.title)} — ${escapeHtml(p.price)} ${p.id?`<button class="ghost" onclick="editPrice('${p.id}')">Cambiar precio</button> <button class="ghost" onclick="toggleSold('${p.id}','${p.status}')">Marcar ${p.status==='vendido'?'en venta':'vendido'}</button> <button class="danger" onclick="removePainting('${p.id}')">Borrar</button>`:'<span class="small">(ejemplo)</span>'}</p>`).join('');
+}
+function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toggleAdmin(){admin.classList.toggle('open');admin.scrollIntoView({behavior:'smooth'})}
+function needLogin(){if(!configured()){alert('Falta la clave pública de Supabase en la página.');return true}if(!session){alert('Primero entra con el correo y la contraseña de Arlen.');return true}return false}
+async function login(){try{session=await api('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:adminEmail.value.trim(),password:adminPass.value})});localStorage.setItem('arlen_sesion',JSON.stringify(session));render();alert('Bienvenido, Arlen')}catch(e){alert('No se pudo entrar: '+e.message)}}
+function logout(){session=null;localStorage.removeItem('arlen_sesion');loginState.textContent='Sesión cerrada';render()}
+async function uploadPhoto(file){const name=Date.now()+'-'+file.name.replace(/[^\w.\-]+/g,'_');const r=await fetch(SUPABASE_URL+'/storage/v1/object/cuadros/'+name,{method:'POST',headers:{'apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+session.access_token,'Content-Type':file.type||'image/jpeg'},body:file});if(!r.ok)throw new Error('No se pudo subir la foto ('+r.status+')');return SUPABASE_URL+'/storage/v1/object/public/cuadros/'+name}
+async function addPainting(){if(needLogin())return;const t=title.value.trim(),pr=price.value.trim();if(!t||!pr){alert('Pon título y precio');return}
+ try{let img='';if(photo.files[0])img=await uploadPhoto(photo.files[0]);
+ await api('/rest/v1/cuadros',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({titulo:t,precio:pr,descripcion:desc.value.trim(),estado:status.value,imagen_url:img,ejemplo:false})},true);
+ title.value=price.value=desc.value='';photo.value='';await load();alert('Cuadro guardado y publicado')}catch(e){alert(e.message)}}
+async function removePainting(id){if(needLogin()||!confirm('¿Borrar este cuadro?'))return;try{await api('/rest/v1/cuadros?id=eq.'+id,{method:'DELETE'},true);await load()}catch(e){alert(e.message)}}
+async function editPrice(id){if(needLogin())return;const p=prompt('Nuevo precio:');if(!p)return;try{await api('/rest/v1/cuadros?id=eq.'+id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({precio:p})},true);await load()}catch(e){alert(e.message)}}
+async function toggleSold(id,st){if(needLogin())return;try{await api('/rest/v1/cuadros?id=eq.'+id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({estado:st==='vendido'?'venta':'vendido'})},true);await load()}catch(e){alert(e.message)}}
+async function saveLinks(){if(needLogin())return;try{await api('/rest/v1/enlaces',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id:1,youtube:ytInput.value.trim(),whatsapp:waInput.value.trim(),facebook:fbInput.value.trim()})},true);await load();alert('Enlaces guardados')}catch(e){alert(e.message)}}
+function resetExamples(){paintings=examples;render()}
+load();
+</script></body></html>
