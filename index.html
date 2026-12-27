@@ -1,92 +1,255 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Arlen — Cuadros en venta</title>
+<title>Atelier Medina — Cuadros originales de Arlen</title>
+<meta name="description" content="Galería de cuadros originales hechos a mano por Arlen. Obras únicas en venta, encargos personalizados y contacto directo con el artista.">
+<meta property="og:title" content="Atelier Medina — Cuadros originales de Arlen">
+<meta property="og:description" content="Obras únicas hechas a mano. Mira la galería y habla directo con el artista.">
+<meta property="og:type" content="website">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;background:#14100d;color:#f5ead9}
-header{padding:28px 20px;text-align:center;background:radial-gradient(circle at 50% 0,#5a3b22,#14100d 65%)}
-h1{font-size:42px;margin:0;letter-spacing:2px}.sub{color:#d8c3a5;font-family:Arial}
-.links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
-a.btn,button{background:#c9974f;color:#1d140b;border:0;border-radius:999px;padding:11px 18px;font-weight:bold;text-decoration:none;cursor:pointer;font-family:Arial}
-main{max-width:1180px;margin:auto;padding:22px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-.card{background:#211912;border:1px solid #4a3826;border-radius:18px;overflow:hidden;box-shadow:0 12px 30px #0008}
-.art{height:280px;position:relative;background-size:cover;background-position:center}
-.badge{position:absolute;top:12px;left:12px;background:#000c;color:#ffd98a;padding:6px 10px;border-radius:999px;font:12px Arial}
-.sold{position:absolute;inset:auto 12px 12px auto;background:#a33;color:white;padding:6px 10px;border-radius:999px;font:12px Arial}
-.info{padding:16px}.price{font-size:24px;color:#ffd98a}.desc{color:#d8c3a5;font-family:Arial;line-height:1.45}
-.admin{display:none;background:#fff8ec;color:#24180f;border-radius:18px;padding:20px;margin:24px 0;font-family:Arial}
-.admin.open{display:block}label{display:block;margin:12px 0 5px;font-weight:bold}
-input,textarea,select{width:100%;padding:11px;border:1px solid #cbb894;border-radius:10px;font-size:16px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:650px){.row{grid-template-columns:1fr}h1{font-size:34px}}
-.small{font-size:13px;color:#6b5842}.danger{background:#a33;color:white}.ghost{background:#eadfc9}
-footer{text-align:center;padding:28px;color:#bfa887;font-family:Arial}
+:root{--ink:#17130f;--paper:#faf7f1;--stone:#8a7d6b;--line:#e5dccb;--gold:#a87c3f;--gold2:#c9974f;--dark:#14100d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(250,247,241,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1280px;margin:auto;padding:14px 24px;display:flex;align-items:center;gap:28px}
+.brand{font-family:Georgia,"Times New Roman",serif;font-size:21px;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.brand small{display:block;font-family:Arial;font-size:9px;letter-spacing:.42em;color:var(--gold);margin-top:2px}
+nav{display:flex;gap:26px;margin-left:auto}nav a{text-decoration:none;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#4c4234}nav a:hover{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border:1px solid var(--ink);border-radius:999px;padding:12px 22px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer;font-weight:600;transition:.25s}
+.btn:hover{background:var(--gold);border-color:var(--gold);transform:translateY(-1px)}
+.btn.gold{background:var(--gold);border-color:var(--gold)}.btn.ghost{background:transparent;color:var(--ink);border-color:#cbbfa8}.btn.ghost:hover{color:#fff}
+.btn.small{padding:9px 16px;font-size:11px}
+.hero{max-width:1280px;margin:auto;padding:72px 24px 40px;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.eyebrow{font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.hero h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(44px,6vw,84px);line-height:1.02;margin:18px 0}
+.hero h1 em{color:var(--gold)}
+.hero p{font-size:18px;line-height:1.65;color:#574c3c;max-width:560px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.hero-stats{display:flex;gap:38px;margin-top:42px;border-top:1px solid var(--line);padding-top:22px}
+.hero-stats b{font-family:Georgia,serif;font-size:28px;font-weight:400;display:block}.hero-stats span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--stone)}
+.hero-art{position:relative}
+.frame{background:#fff;padding:18px;box-shadow:0 34px 80px rgba(60,42,18,.22);border:1px solid var(--line)}
+.frame .canvas{height:520px;background:linear-gradient(160deg,#f6c453,#b84a2b 52%,#31204a);background-size:cover;background-position:center}
+.frame figcaption{display:flex;justify-content:space-between;padding:14px 4px 2px;font-family:Georgia,serif;font-style:italic;color:#574c3c}
+.seal{position:absolute;right:-16px;bottom:44px;background:var(--dark);color:#f2dfba;border-radius:50%;width:104px;height:104px;display:grid;place-items:center;text-align:center;font-size:10px;letter-spacing:.2em;text-transform:uppercase;padding:14px;box-shadow:0 18px 40px rgba(0,0,0,.3)}
+main{max-width:1280px;margin:auto;padding:10px 24px 30px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin:64px 0 8px;flex-wrap:wrap}
+.section-head h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(32px,4vw,50px);margin:8px 0 0}
+.section-head p{color:#6b5d49;max-width:520px;line-height:1.6}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:26px 0 30px}
+.chip{border:1px solid #cbbfa8;background:transparent;border-radius:999px;padding:10px 18px;cursor:pointer;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.toolbar select,.toolbar input{margin-left:auto;padding:11px 14px;border:1px solid #cbbfa8;border-radius:999px;background:#fff;font-size:14px}
+.toolbar input{margin-left:0;min-width:210px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 28px}
+.card{background:#fff;border:1px solid var(--line);overflow:hidden;transition:.3s;cursor:pointer}
+.card:hover{transform:translateY(-5px);box-shadow:0 26px 55px rgba(60,42,18,.16)}
+.art{height:340px;position:relative;background-size:cover;background-position:center;overflow:hidden}
+.art::after{content:"Ver obra →";position:absolute;inset:auto 0 0 0;padding:34px 18px 14px;background:linear-gradient(transparent,rgba(10,7,4,.72));color:#fff;font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:0;transition:.3s}
+.card:hover .art::after{opacity:1}
+.badge{position:absolute;top:14px;left:14px;background:rgba(20,16,13,.82);color:#f2dfba;padding:6px 11px;border-radius:999px;font-size:10px;letter-spacing:.2em}
+.soldtag{position:absolute;top:14px;right:14px;background:#8c2f22;color:#fff;padding:6px 11px;border-radius:999px;font-size:10px;letter-spacing:.2em}
+.availtag{position:absolute;top:14px;right:14px;background:#2e5b34;color:#fff;padding:6px 11px;border-radius:999px;font-size:10px;letter-spacing:.2em}
+.info{padding:20px 20px 22px}.info h3{font-family:Georgia,serif;font-weight:400;font-size:24px;margin:0 0 6px}
+.meta{color:var(--stone);font-size:13px;line-height:1.55;min-height:40px}
+.price-row{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);margin-top:16px;padding-top:16px}
+.price{font-family:Georgia,serif;font-size:23px}.price small{display:block;font-family:Arial;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--stone)}
+.empty{grid-column:1/-1;text-align:center;padding:70px 20px;border:1px dashed #cbbfa8;color:#6b5d49;font-family:Georgia,serif;font-size:22px}
+.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center;margin-top:90px;background:var(--dark);color:#f3e9d6;padding:64px;border-radius:4px}
+.about h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(32px,4vw,52px);margin:10px 0 18px}
+.about p{line-height:1.75;color:#d8c9ae;font-size:16px}
+.about .portrait{height:440px;background:radial-gradient(circle at 50% 32%,#e8c39a,#7a4a2d 46%,#1d130d 78%);border:1px solid #4a3826;position:relative}
+.about .portrait span{position:absolute;left:18px;bottom:16px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#f2dfba}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:34px}
+.step{border-top:2px solid var(--gold);padding-top:18px}.step b{font-family:Georgia,serif;font-size:34px;font-weight:400;color:var(--gold)}
+.step h3{font-family:Georgia,serif;font-weight:400;font-size:21px;margin:8px 0}.step p{color:#6b5d49;line-height:1.6;font-size:14px}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:70px}
+.trust div{background:#fff;border:1px solid var(--line);padding:28px}.trust h3{font-family:Georgia,serif;font-weight:400;font-size:22px;margin:0 0 10px}.trust p{color:#6b5d49;line-height:1.65;font-size:14px}
+.cta{margin:80px 0 10px;text-align:center;padding:70px 24px;background:linear-gradient(150deg,#241a10,#4a2f16);color:#f7ecd8}
+.cta h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(32px,4.5vw,56px);margin:12px 0}.cta p{color:#d8c9ae;line-height:1.7;max-width:620px;margin:auto}
+.socials{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+footer{border-top:1px solid var(--line);margin-top:70px;padding:34px 24px;text-align:center;color:var(--stone);font-size:13px;line-height:1.8}
+footer .brand{color:var(--ink)}
+/* Detalle de obra */
+.modal{position:fixed;inset:0;z-index:90;background:rgba(16,12,8,.86);backdrop-filter:blur(8px);display:none;place-items:center;padding:22px}
+.modal.open{display:grid}
+.sheet{background:var(--paper);max-width:1080px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:1.25fr .75fr;position:relative}
+.sheet .big{min-height:560px;background-size:cover;background-position:center;position:relative}
+.sheet .side{padding:42px 36px}.sheet h2{font-family:Georgia,serif;font-weight:400;font-size:38px;margin:8px 0}
+.sheet .desc{color:#574c3c;line-height:1.75}.sheet .price{font-size:32px;margin:22px 0}
+.sheet ul{list-style:none;padding:0;margin:22px 0;border-top:1px solid var(--line)}
+.sheet li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}.sheet li span{color:var(--stone)}
+.close{position:absolute;top:14px;right:14px;z-index:2;width:42px;height:42px;border-radius:50%;border:0;background:#fff;font-size:19px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+/* Panel */
+.admin{display:none;background:#fff;border:1px solid var(--line);box-shadow:0 24px 60px rgba(60,42,18,.14);padding:34px;margin:34px 0}
+.admin.open{display:block}.admin h2{font-family:Georgia,serif;font-weight:400;font-size:32px;margin:0 0 6px}
+label{display:block;margin:16px 0 6px;font-weight:600;font-size:13px;letter-spacing:.06em}
+input,textarea,select{width:100%;padding:12px 14px;border:1px solid #cbbfa8;border-radius:8px;font-size:16px;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}.small{font-size:13px;color:#6b5d49;line-height:1.6}
+.danger{background:#8c2f22;color:#fff;border-color:#8c2f22}.admin-list p{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:12px 0}
+@media(max-width:960px){.hero,.about{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}.trust{grid-template-columns:1fr}.sheet{grid-template-columns:1fr}.sheet .big{min-height:380px}nav{display:none}.about{padding:38px 26px}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.row{grid-template-columns:1fr}.hero{padding-top:44px}.frame .canvas{height:380px}.seal{right:8px}.toolbar input,.toolbar select{margin-left:0;width:100%}.topbar-in{gap:14px}.brand{font-size:16px}}
 </style></head><body>
-<header><h1>ARLEN</h1><p class="sub">Cuadros originales en venta · Arte hecho a mano</p>
-<div class="links"><a class="btn" id="yt" target="_blank">▶ YouTube</a><a class="btn" id="wa" target="_blank">💬 WhatsApp</a><a class="btn" id="fb" target="_blank">f Facebook</a><button onclick="toggleAdmin()">Panel de Arlen</button></div></header>
+<header class="topbar"><div class="topbar-in">
+<a class="brand" href="#">Atelier Medina<small>Arlen · Arte original</small></a>
+<nav><a href="#galeria">Galería</a><a href="#artista">El artista</a><a href="#encargos">Encargos</a><a href="#contacto">Contacto</a></nav>
+<button class="btn ghost small" onclick="toggleAdmin()" style="margin-left:auto">Panel de Arlen</button>
+</div></header>
+
+<section class="hero">
+<div>
+<div class="eyebrow">Galería del artista</div>
+<h1>Cuadros originales,<br><em>hechos a mano</em><br>para tu pared.</h1>
+<p>Cada obra de Arlen es única: pintada a mano, firmada por el artista y lista para convertirse en la pieza que le faltaba a tu casa. Sin copias, sin intermediarios: hablas directo con quien la pintó.</p>
+<div class="hero-actions"><a class="btn gold" href="#galeria">Ver la galería</a><a class="btn ghost" id="waHero" target="_blank">Encargar un cuadro</a></div>
+<div class="hero-stats"><div><b id="statObras">—</b><span>Obras en galería</span></div><div><b id="statDisp">—</b><span>Disponibles</span></div><div><b>100%</b><span>Originales</span></div></div>
+</div>
+<figure class="hero-art" style="margin:0"><div class="frame"><div class="canvas" id="heroCanvas"></div><figcaption><span id="heroTitle">Obra destacada</span><span id="heroPrice"></span></div></figure>
+<div class="seal">Obra única<br>firmada</div>
+</section>
+
 <main>
-<section class="admin" id="admin"><h2>Panel de administrador</h2>
-<p class="small">Panel conectado a Supabase (proyecto de Arlen, aparte de NovelaYa). Arlen entra con su correo y contraseña; lo que guarde aquí lo ve todo el mundo en la página.</p>
-<div id="loginBox"><div class="row"><div><label>Correo de Arlen</label><input id="adminEmail" type="email" placeholder="correo de Arlen"></div>
+<section class="admin" id="admin"><div class="eyebrow">Solo para Arlen</div><h2>Panel del artista</h2>
+<p class="small">Entra con tu correo y contraseña. Todo lo que guardes aquí se publica al momento en la galería que ve todo el mundo.</p>
+<div class="row"><div><label>Correo de Arlen</label><input id="adminEmail" type="email" placeholder="correo de Arlen"></div>
 <div><label>Contraseña</label><input id="adminPass" type="password" placeholder="Su contraseña"></div></div>
-<p><button onclick="login()">Entrar al panel</button> <button class="ghost" onclick="logout()">Cerrar sesión</button> <span class="small" id="loginState"></span></p></div>
+<p style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn" onclick="login()">Entrar al panel</button><button class="btn ghost" onclick="logout()">Cerrar sesión</button><span class="small" id="loginState"></span></p>
+<hr style="border:0;border-top:1px solid var(--line);margin:28px 0">
+<h3 style="font-family:Georgia,serif;font-weight:400;font-size:24px">Publicar una obra nueva</h3>
 <div class="row"><div><label>Título del cuadro</label><input id="title" placeholder="Ej. Atardecer en el valle"></div>
 <div><label>Precio</label><input id="price" placeholder="Ej. 120 USD"></div></div>
-<label>Descripción / tamaño / técnica</label><textarea id="desc" rows="3" placeholder="Óleo sobre lienzo, 60 × 80 cm…"></textarea>
-<label>Foto del cuadro</label><input id="photo" type="file" accept="image/*">
-<label>Estado</label><select id="status"><option value="venta">En venta</option><option value="vendido">Vendido</option></select>
-<p><button onclick="addPainting()">Guardar cuadro</button> <button class="ghost" onclick="resetExamples()">Volver a ejemplos</button></p>
-<hr><h3>Enlaces de Arlen</h3>
+<label>Descripción · técnica · medidas</label><textarea id="desc" rows="3" placeholder="Óleo sobre lienzo, 60 × 80 cm. Cuenta en una o dos frases qué se ve y qué transmite…"></textarea>
+<div class="row"><div><label>Foto del cuadro (buena luz, de frente)</label><input id="photo" type="file" accept="image/*"></div>
+<div><label>Estado</label><select id="status"><option value="venta">Disponible</option><option value="vendido">Vendido</option></select></div></div>
+<p><button class="btn gold" onclick="addPainting()">Publicar obra</button></p>
+<hr style="border:0;border-top:1px solid var(--line);margin:28px 0">
+<h3 style="font-family:Georgia,serif;font-weight:400;font-size:24px">Tus enlaces</h3>
 <label>YouTube</label><input id="ytInput" placeholder="https://youtube.com/@...">
 <label>WhatsApp (número con código de país)</label><input id="waInput" placeholder="53...">
 <label>Facebook</label><input id="fbInput" placeholder="https://facebook.com/...">
-<p><button onclick="saveLinks()">Guardar enlaces</button></p>
-<div id="adminList"></div></section>
-<section class="grid" id="grid"></section></main>
-<footer>Para comprar un cuadro, escríbele directo a Arlen por WhatsApp.</footer>
+<p><button class="btn" onclick="saveLinks()">Guardar enlaces</button></p>
+<div class="admin-list" id="adminList"></div></section>
+
+<section id="galeria">
+<div class="section-head"><div><div class="eyebrow">Colección</div><h2>La galería</h2></div>
+<p>Obras originales disponibles y vendidas. Toca cualquier cuadro para verlo grande, con su técnica, medidas y precio.</p></div>
+<div class="toolbar">
+<button class="chip on" data-f="todas" onclick="setFilter('todas',this)">Todas</button>
+<button class="chip" data-f="venta" onclick="setFilter('venta',this)">Disponibles</button>
+<button class="chip" data-f="vendido" onclick="setFilter('vendido',this)">Vendidas</button>
+<input id="search" placeholder="Buscar una obra…" oninput="render()">
+<select id="sort" onchange="render()"><option value="recientes">Más recientes</option><option value="menor">Precio: menor a mayor</option><option value="mayor">Precio: mayor a menor</option></select>
+</div>
+<div class="grid" id="grid"></div>
+</section>
+
+<section class="about" id="artista">
+<div class="portrait"><span>Arlen · Atelier Medina</span></div>
+<div><div class="eyebrow">El artista</div><h2>Detrás de cada cuadro hay una mano, no una fábrica.</h2>
+<p>Arlen pinta obras originales hechas a mano, una a una. Cada cuadro nace de una idea, se trabaja con calma y se firma al terminar: por eso no hay dos iguales y por eso, cuando una obra se vende, desaparece de la galería para siempre.</p>
+<p>Comprar aquí es tratar directo con el artista: puedes preguntar por la técnica, pedir más fotos, encargar una obra a tu medida o apartar la que te enamoró.</p>
+<div class="socials" style="justify-content:flex-start"><a class="btn gold" id="waAbout" target="_blank">Hablar con Arlen</a><a class="btn ghost" id="ytAbout" target="_blank" style="color:#f3e9d6;border-color:#6b5842">▶ Su YouTube</a></div>
+</div></section>
+
+<section id="encargos">
+<div class="section-head"><div><div class="eyebrow">Encargos</div><h2>¿Quieres un cuadro a tu medida?</h2></div>
+<p>Un retrato, un paisaje de tu pueblo, el rincón que sueñas. Así de simple es encargar tu obra.</p></div>
+<div class="steps">
+<div class="step"><b>01</b><h3>Cuéntale tu idea</h3><p>Escríbele por WhatsApp: qué quieres, qué tamaño imaginas y para qué pared es.</p></div>
+<div class="step"><b>02</b><h3>Precio claro</h3><p>Arlen te dice el precio y el tiempo antes de empezar. Sin sorpresas.</p></div>
+<div class="step"><b>03</b><h3>Él lo pinta</h3><p>La obra se trabaja a mano y te puede mostrar avances por foto.</p></div>
+<div class="step"><b>04</b><h3>Es tuyo</h3><p>Recibes tu cuadro firmado, único en el mundo, listo para colgar.</p></div>
+</div>
+<div class="trust">
+<div><h3>✍️ Obra firmada</h3><p>Cada cuadro va firmado por Arlen. Es una pieza original, no una impresión ni una copia.</p></div>
+<div><h3>🤝 Trato directo</h3><p>Sin intermediarios ni comisiones de galería: hablas con el artista y el precio es el suyo.</p></div>
+<div><h3>💬 Respuesta personal</h3><p>Pregunta por cualquier obra, pide más fotos o aparta la tuya escribiéndole directo.</p></div>
+</div>
+</section>
+
+<section class="cta" id="contacto"><div class="eyebrow">Contacto</div>
+<h2>La próxima pared bonita<br>puede ser la tuya.</h2>
+<p>Escríbele a Arlen, sigue su trabajo en video y comparte la galería con quien ame el arte hecho a mano.</p>
+<div class="socials"><a class="btn gold" id="wa" target="_blank">💬 WhatsApp</a><a class="btn ghost" id="yt" target="_blank" style="color:#f7ecd8;border-color:#8a7d6b">▶ YouTube</a><a class="btn ghost" id="fb" target="_blank" style="color:#f7ecd8;border-color:#8a7d6b">f Facebook</a></div>
+</section>
+</main>
+<footer><a class="brand" href="#">Atelier Medina</a><br>Cuadros originales de Arlen · Hecho a mano · Trato directo con el artista<br><span id="year"></span></footer>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet">
+<button class="close" onclick="closeModal()">✕</button>
+<div class="big" id="modalArt"></div>
+<div class="side"><div class="eyebrow" id="modalState">Obra original</div><h2 id="modalTitle"></h2>
+<p class="desc" id="modalDesc"></p><div class="price" id="modalPrice"></div>
+<ul><li><span>Tipo</span><b>Original, hecho a mano</b></li><li><span>Firma</span><b>Del artista</b></li><li><span>Estado</span><b id="modalAvail"></b></li></ul>
+<a class="btn gold" id="modalWa" target="_blank" style="width:100%;justify-content:center">Preguntar por esta obra</a>
+<p class="small" style="margin-top:14px">Al tocar el botón se abre WhatsApp con el nombre de la obra ya escrito.</p>
+</div></div></div>
+
 <script>
-// ===== Configuración Supabase de Arlen (proyecto APARTE, no es NovelaYa) =====
+// ===== Supabase de Arlen (proyecto APARTE, no es NovelaYa) =====
 const SUPABASE_URL='https://yhsxqxyviudlwhepiiyu.supabase.co';
 const SUPABASE_ANON_KEY='sb_publishable_tPhAjDQMIdzsYNKud6yjig_I-H194iW';
 const examples=[
-{title:'Atardecer dorado',price:'120 USD',desc:'Cuadro de ejemplo. Óleo sobre lienzo, 60 × 80 cm.',status:'venta',example:true,img:'',bg:'linear-gradient(160deg,#f6c453,#b84a2b 55%,#31204a)'},
-{title:'Mar en calma',price:'95 USD',desc:'Cuadro de ejemplo. Acrílico sobre lienzo, 50 × 70 cm.',status:'venta',example:true,img:'',bg:'linear-gradient(160deg,#9be7ff,#2477a6 55%,#12365d)'},
-{title:'Campo verde',price:'80 USD',desc:'Cuadro de ejemplo. Óleo sobre lienzo, 45 × 60 cm.',status:'vendido',example:true,img:'',bg:'linear-gradient(160deg,#d7f59a,#4d8f3a 55%,#17351f)'},
-{title:'Rostro en sombra',price:'150 USD',desc:'Cuadro de ejemplo. Técnica mixta, 70 × 90 cm.',status:'venta',example:true,img:'',bg:'radial-gradient(circle at 50% 35%,#e8c39a,#7a4a2d 45%,#1d130d 75%)'}];
-let paintings=examples, links={}, session=JSON.parse(localStorage.getItem('arlen_sesion')||'null');
-const configured=()=>!!SUPABASE_ANON_KEY;
-function headers(auth){const h={'apikey':SUPABASE_ANON_KEY,'Content-Type':'application/json'};if(auth&&session)h.Authorization='Bearer '+session.access_token;else h.Authorization='Bearer '+SUPABASE_ANON_KEY;return h}
+{title:'Atardecer dorado',price:'120 USD',desc:'Óleo sobre lienzo, 60 × 80 cm. Obra de ejemplo mientras Arlen sube las suyas.',status:'venta',example:true,img:'',bg:'linear-gradient(160deg,#f6c453,#b84a2b 55%,#31204a)'},
+{title:'Mar en calma',price:'95 USD',desc:'Acrílico sobre lienzo, 50 × 70 cm. Obra de ejemplo.',status:'venta',example:true,img:'',bg:'linear-gradient(160deg,#9be7ff,#2477a6 55%,#12365d)'},
+{title:'Campo verde',price:'80 USD',desc:'Óleo sobre lienzo, 45 × 60 cm. Obra de ejemplo.',status:'vendido',example:true,img:'',bg:'linear-gradient(160deg,#d7f59a,#4d8f3a 55%,#17351f)'},
+{title:'Rostro en sombra',price:'150 USD',desc:'Técnica mixta, 70 × 90 cm. Obra de ejemplo.',status:'venta',example:true,img:'',bg:'radial-gradient(circle at 50% 35%,#e8c39a,#7a4a2d 45%,#1d130d 75%)'}];
+let paintings=examples, links={}, filter='todas', session=JSON.parse(localStorage.getItem('arlen_sesion')||'null');
+const $=id=>document.getElementById(id);
+function headers(auth){const h={'apikey':SUPABASE_ANON_KEY,'Content-Type':'application/json'};h.Authorization='Bearer '+((auth&&session)?session.access_token:SUPABASE_ANON_KEY);return h}
 async function api(path,opts={},auth=false){const r=await fetch(SUPABASE_URL+path,{...opts,headers:{...headers(auth),...(opts.headers||{})}});const t=await r.text();let d=null;try{d=t?JSON.parse(t):null}catch(e){}if(!r.ok)throw new Error((d&&(d.message||d.msg||d.error_description))||('Error '+r.status));return d}
 async function load(){
- if(!configured()){loginState.textContent='Falta pegar la clave pública de Supabase en la página (ver README). Se muestran ejemplos.';render();return}
  try{
   const rows=await api('/rest/v1/cuadros?select=*&order=created_at.desc');
-  if(Array.isArray(rows))paintings=rows.map(r=>({id:r.id,title:r.titulo,price:r.precio,desc:r.descripcion||'',status:r.estado,example:!!r.ejemplo,img:r.imagen_url||'',bg:'linear-gradient(160deg,#c9974f,#5a3b22)'}));
+  if(Array.isArray(rows)&&rows.length)paintings=rows.map(r=>({id:r.id,title:r.titulo,price:r.precio,desc:r.descripcion||'',status:r.estado,example:!!r.ejemplo,img:r.imagen_url||'',bg:'linear-gradient(160deg,#c9974f,#5a3b22)'}));
   const lk=await api('/rest/v1/enlaces?select=*&id=eq.1');
   if(lk&&lk[0])links={yt:lk[0].youtube||'',wa:lk[0].whatsapp||'',fb:lk[0].facebook||''};
  }catch(e){console.warn(e)}
  render();
 }
+function waLink(text){const n=(links.wa||'').replace(/\D/g,'');return n?('https://wa.me/'+n+'?text='+encodeURIComponent(text)):'#contacto'}
+function priceNum(p){const n=parseFloat(String(p.price).replace(/[^0-9.]/g,''));return isNaN(n)?0:n}
+function setFilter(f,el){filter=f;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===el));render()}
 function render(){
- yt.href=links.yt||'#';fb.href=links.fb||'#';wa.href=links.wa?('https://wa.me/'+links.wa.replace(/\D/g,'')):'#';
- ytInput.value=links.yt||'';waInput.value=links.wa||'';fbInput.value=links.fb||'';
- if(session)loginState.textContent='Sesión abierta: '+(session.user?.email||'Arlen');
- grid.innerHTML=paintings.map(p=>`<article class="card"><div class="art" style="background:${p.img?`url('${p.img}') center/cover`:p.bg}">${p.example?'<span class="badge">EJEMPLO</span>':''}${p.status==='vendido'?'<span class="sold">VENDIDO</span>':''}</div><div class="info"><h2>${escapeHtml(p.title)}</h2><div class="price">${escapeHtml(p.price)}</div><p class="desc">${escapeHtml(p.desc)}</p><a class="btn" target="_blank" href="${wa.href}?text=${encodeURIComponent('Hola Arlen, me interesa el cuadro '+p.title)}">Preguntar por WhatsApp</a></div></article>`).join('');
- adminList.innerHTML='<h3>Cuadros guardados</h3>'+paintings.map(p=>`<p>${escapeHtml(p.title)} — ${escapeHtml(p.price)} ${p.id?`<button class="ghost" onclick="editPrice('${p.id}')">Cambiar precio</button> <button class="ghost" onclick="toggleSold('${p.id}','${p.status}')">Marcar ${p.status==='vendido'?'en venta':'vendido'}</button> <button class="danger" onclick="removePainting('${p.id}')">Borrar</button>`:'<span class="small">(ejemplo)</span>'}</p>`).join('');
+ const wa=waLink('Hola Arlen, vi tu galería Atelier Medina y quiero preguntarte por un cuadro.');
+ ['wa','waHero','waAbout'].forEach(id=>$(id).href=wa);
+ $('yt').href=$('ytAbout').href=links.yt||'#contacto';$('fb').href=links.fb||'#contacto';
+ $('ytInput').value=links.yt||'';$('waInput').value=links.wa||'';$('fbInput').value=links.fb||'';
+ if(session)$('loginState').textContent='Sesión abierta: '+(session.user?.email||'Arlen');
+ $('statObras').textContent=paintings.length;
+ $('statDisp').textContent=paintings.filter(p=>p.status!=='vendido').length;
+ const feat=paintings.find(p=>p.status!=='vendido')||paintings[0];
+ if(feat){$('heroCanvas').style.background=feat.img?`url('${feat.img}') center/cover`:feat.bg;$('heroTitle').textContent=feat.title+(feat.example?' · ejemplo':'');$('heroPrice').textContent=feat.price}
+ const q=($('search').value||'').toLowerCase();
+ let list=paintings.filter(p=>(filter==='todas'||p.status===filter)&&(!q||(p.title+' '+p.desc).toLowerCase().includes(q)));
+ if($('sort').value==='menor')list=[...list].sort((a,b)=>priceNum(a)-priceNum(b));
+ if($('sort').value==='mayor')list=[...list].sort((a,b)=>priceNum(b)-priceNum(a));
+ $('grid').innerHTML=list.length?list.map(p=>{const i=paintings.indexOf(p);return `<article class="card" onclick="openModal(${i})"><div class="art" style="background:${p.img?`url('${p.img}') center/cover`:p.bg}">${p.example?'<span class="badge">EJEMPLO</span>':''}<span class="${p.status==='vendido'?'soldtag':'availtag'}">${p.status==='vendido'?'VENDIDO':'DISPONIBLE'}</span></div><div class="info"><h3>${esc(p.title)}</h3><div class="meta">${esc(p.desc)}</div><div class="price-row"><div class="price"><small>Precio</small>${esc(p.price)}</div><span class="btn ghost small">Ver obra</span></div></div></article>`}).join('')
+ :'<div class="empty">No hay obras con ese filtro todavía.<br>Vuelve pronto: Arlen publica piezas nuevas.</div>';
+ $('adminList').innerHTML='<h3 style="font-family:Georgia,serif;font-weight:400;font-size:24px">Obras publicadas</h3>'+paintings.map(p=>`<p><b>${esc(p.title)}</b> — ${esc(p.price)} · ${p.status==='vendido'?'Vendido':'Disponible'} ${p.id?`<button class="btn ghost small" onclick="editPrice('${p.id}')">Cambiar precio</button><button class="btn ghost small" onclick="toggleSold('${p.id}','${p.status}')">Marcar ${p.status==='vendido'?'disponible':'vendido'}</button><button class="btn danger small" onclick="removePainting('${p.id}')">Borrar</button>`:'<span class="small">(ejemplo)</span>'}</p>`).join('');
 }
-function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function toggleAdmin(){admin.classList.toggle('open');admin.scrollIntoView({behavior:'smooth'})}
-function needLogin(){if(!configured()){alert('Falta la clave pública de Supabase en la página.');return true}if(!session){alert('Primero entra con el correo y la contraseña de Arlen.');return true}return false}
-async function login(){try{session=await api('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:adminEmail.value.trim(),password:adminPass.value})});localStorage.setItem('arlen_sesion',JSON.stringify(session));render();alert('Bienvenido, Arlen')}catch(e){alert('No se pudo entrar: '+e.message)}}
-function logout(){session=null;localStorage.removeItem('arlen_sesion');loginState.textContent='Sesión cerrada';render()}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function openModal(i){const p=paintings[i];if(!p)return;
+ $('modalArt').style.background=p.img?`url('${p.img}') center/cover`:p.bg;
+ $('modalTitle').textContent=p.title;$('modalDesc').textContent=p.desc||'Obra original hecha a mano por Arlen.';
+ $('modalPrice').textContent=p.price;$('modalAvail').textContent=p.status==='vendido'?'Vendida':'Disponible';
+ $('modalState').textContent=p.example?'Obra de ejemplo':'Obra original · Atelier Medina';
+ $('modalWa').href=waLink('Hola Arlen, me interesa tu cuadro «'+p.title+'» ('+p.price+'). ¿Sigue disponible?');
+ $('modal').classList.add('open');document.body.style.overflow='hidden'}
+function closeModal(){$('modal').classList.remove('open');document.body.style.overflow=''}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+function toggleAdmin(){$('admin').classList.toggle('open');if($('admin').classList.contains('open'))$('admin').scrollIntoView({behavior:'smooth'})}
+function needLogin(){if(!session){alert('Primero entra con el correo y la contraseña de Arlen.');return true}return false}
+async function login(){try{session=await api('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:$('adminEmail').value.trim(),password:$('adminPass').value})});localStorage.setItem('arlen_sesion',JSON.stringify(session));render();alert('Bienvenido, Arlen')}catch(e){alert('No se pudo entrar: '+e.message)}}
+function logout(){session=null;localStorage.removeItem('arlen_sesion');$('loginState').textContent='Sesión cerrada';render()}
 async function uploadPhoto(file){const name=Date.now()+'-'+file.name.replace(/[^\w.\-]+/g,'_');const r=await fetch(SUPABASE_URL+'/storage/v1/object/cuadros/'+name,{method:'POST',headers:{'apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+session.access_token,'Content-Type':file.type||'image/jpeg'},body:file});if(!r.ok)throw new Error('No se pudo subir la foto ('+r.status+')');return SUPABASE_URL+'/storage/v1/object/public/cuadros/'+name}
-async function addPainting(){if(needLogin())return;const t=title.value.trim(),pr=price.value.trim();if(!t||!pr){alert('Pon título y precio');return}
- try{let img='';if(photo.files[0])img=await uploadPhoto(photo.files[0]);
- await api('/rest/v1/cuadros',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({titulo:t,precio:pr,descripcion:desc.value.trim(),estado:status.value,imagen_url:img,ejemplo:false})},true);
- title.value=price.value=desc.value='';photo.value='';await load();alert('Cuadro guardado y publicado')}catch(e){alert(e.message)}}
-async function removePainting(id){if(needLogin()||!confirm('¿Borrar este cuadro?'))return;try{await api('/rest/v1/cuadros?id=eq.'+id,{method:'DELETE'},true);await load()}catch(e){alert(e.message)}}
+async function addPainting(){if(needLogin())return;const t=$('title').value.trim(),pr=$('price').value.trim();if(!t||!pr){alert('Pon título y precio');return}
+ try{let img='';if($('photo').files[0])img=await uploadPhoto($('photo').files[0]);
+ await api('/rest/v1/cuadros',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({titulo:t,precio:pr,descripcion:$('desc').value.trim(),estado:$('status').value,imagen_url:img,ejemplo:false})},true);
+ $('title').value=$('price').value=$('desc').value='';$('photo').value='';await load();alert('Obra publicada en la galería')}catch(e){alert(e.message)}}
+async function removePainting(id){if(needLogin()||!confirm('¿Borrar esta obra de la galería?'))return;try{await api('/rest/v1/cuadros?id=eq.'+id,{method:'DELETE'},true);await load()}catch(e){alert(e.message)}}
 async function editPrice(id){if(needLogin())return;const p=prompt('Nuevo precio:');if(!p)return;try{await api('/rest/v1/cuadros?id=eq.'+id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({precio:p})},true);await load()}catch(e){alert(e.message)}}
 async function toggleSold(id,st){if(needLogin())return;try{await api('/rest/v1/cuadros?id=eq.'+id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({estado:st==='vendido'?'venta':'vendido'})},true);await load()}catch(e){alert(e.message)}}
-async function saveLinks(){if(needLogin())return;try{await api('/rest/v1/enlaces',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id:1,youtube:ytInput.value.trim(),whatsapp:waInput.value.trim(),facebook:fbInput.value.trim()})},true);await load();alert('Enlaces guardados')}catch(e){alert(e.message)}}
-function resetExamples(){paintings=examples;render()}
+async function saveLinks(){if(needLogin())return;try{await api('/rest/v1/enlaces',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({id:1,youtube:$('ytInput').value.trim(),whatsapp:$('waInput').value.trim(),facebook:$('fbInput').value.trim()})},true);await load();alert('Enlaces guardados')}catch(e){alert(e.message)}}
+$('year').textContent='© '+new Date().getFullYear()+' Atelier Medina';
 load();
 </script></body></html>
