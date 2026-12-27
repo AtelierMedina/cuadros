@@ -109,10 +109,19 @@ input,textarea,select{width:100%;padding:12px 14px;border:1px solid #cbbfa8;bord
 
 <main>
 <section class="admin" id="admin"><div class="eyebrow">Solo para Arlen</div><h2>Panel del artista</h2>
-<p class="small">Entra con tu correo y contraseña. Todo lo que guardes aquí se publica al momento en la galería que ve todo el mundo.</p>
-<div class="row"><div><label>Correo de Arlen</label><input id="adminEmail" type="email" placeholder="correo de Arlen"></div>
-<div><label>Contraseña</label><input id="adminPass" type="password" placeholder="Su contraseña"></div></div>
-<p style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn" onclick="login()">Entrar al panel</button><button class="btn ghost" onclick="logout()">Cerrar sesión</button><span class="small" id="loginState"></span></p>
+<div id="authBox">
+<p class="small"><b>Arlen, te registras una sola vez.</b> La primera vez crea tu cuenta con tu correo y una contraseña que tú inventes: queda guardada en este teléfono y después entras directo al panel, sin registrarte otra vez. Solo si cambias de teléfono tendrás que iniciar sesión con el mismo correo y contraseña.</p>
+<div class="row"><div><label>Correo de Arlen</label><input id="adminEmail" type="email" placeholder="correo de Arlen" autocomplete="email"></div>
+<div><label>Contraseña</label><input id="adminPass" type="password" placeholder="Tu contraseña" autocomplete="current-password"></div></div>
+<label>Repite la contraseña (solo la primera vez, al crear la cuenta)</label>
+<input id="adminPass2" type="password" placeholder="Repite tu contraseña" autocomplete="new-password">
+<p style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn gold" onclick="registerOnce()">Crear mi cuenta · una sola vez</button><button class="btn" onclick="login()">Ya tengo cuenta · entrar</button><span class="small" id="loginState"></span></p>
+<p class="small">Si olvidas la contraseña, avísale a Felix y la restablecemos. No compartas tu contraseña con nadie.</p>
+</div>
+<div id="sessionBox" style="display:none">
+<p class="small"><b>✓ Ya estás registrado, Arlen.</b> Tu sesión está guardada en este teléfono: entras directo al panel sin registrarte otra vez. Todo lo que guardes aquí se publica al momento en la galería que ve todo el mundo.</p>
+<p style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class="small" id="sessionState"></span><button class="btn ghost small" onclick="logout()">Cerrar sesión en este teléfono</button></p>
+</div>
 <hr style="border:0;border-top:1px solid var(--line);margin:28px 0">
 <h3 style="font-family:Georgia,serif;font-weight:400;font-size:24px">Publicar una obra nueva</h3>
 <div class="row"><div><label>Título del cuadro</label><input id="title" placeholder="Ej. Atardecer en el valle"></div>
@@ -193,11 +202,20 @@ const examples=[
 {title:'Mar en calma',price:'95 USD',desc:'Acrílico sobre lienzo, 50 × 70 cm. Obra de ejemplo.',status:'venta',example:true,img:'',bg:'linear-gradient(160deg,#9be7ff,#2477a6 55%,#12365d)'},
 {title:'Campo verde',price:'80 USD',desc:'Óleo sobre lienzo, 45 × 60 cm. Obra de ejemplo.',status:'vendido',example:true,img:'',bg:'linear-gradient(160deg,#d7f59a,#4d8f3a 55%,#17351f)'},
 {title:'Rostro en sombra',price:'150 USD',desc:'Técnica mixta, 70 × 90 cm. Obra de ejemplo.',status:'venta',example:true,img:'',bg:'radial-gradient(circle at 50% 35%,#e8c39a,#7a4a2d 45%,#1d130d 75%)'}];
+const ARLEN_EMAIL='a7506920@gmail.com';
 let paintings=examples, links={}, filter='todas', session=JSON.parse(localStorage.getItem('arlen_sesion')||'null');
+function saveSession(s){session=s;if(s){if(!s.expires_at&&s.expires_in)s.expires_at=Math.floor(Date.now()/1000)+s.expires_in;localStorage.setItem('arlen_sesion',JSON.stringify(s));if(s.user&&s.user.email)localStorage.setItem('arlen_correo',s.user.email)}else localStorage.removeItem('arlen_sesion')}
+async function ensureSession(){ // La sesión se renueva sola: Arlen se registra una vez y cada vez que entra ya está dentro.
+ if(!session||!session.refresh_token)return;
+ if(session.expires_at&&Date.now()/1000<session.expires_at-60)return;
+ try{const s=await api('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:session.refresh_token})});saveSession(s)}
+ catch(e){console.warn('No se pudo renovar la sesión',e)}
+}
 const $=id=>document.getElementById(id);
 function headers(auth){const h={'apikey':SUPABASE_ANON_KEY,'Content-Type':'application/json'};h.Authorization='Bearer '+((auth&&session)?session.access_token:SUPABASE_ANON_KEY);return h}
 async function api(path,opts={},auth=false){const r=await fetch(SUPABASE_URL+path,{...opts,headers:{...headers(auth),...(opts.headers||{})}});const t=await r.text();let d=null;try{d=t?JSON.parse(t):null}catch(e){}if(!r.ok)throw new Error((d&&(d.message||d.msg||d.error_description))||('Error '+r.status));return d}
 async function load(){
+ await ensureSession();
  try{
   const rows=await api('/rest/v1/cuadros?select=*&order=created_at.desc');
   if(Array.isArray(rows)&&rows.length)paintings=rows.map(r=>({id:r.id,title:r.titulo,price:r.precio,desc:r.descripcion||'',status:r.estado,example:!!r.ejemplo,img:r.imagen_url||'',bg:'linear-gradient(160deg,#c9974f,#5a3b22)'}));
@@ -214,7 +232,11 @@ function render(){
  ['wa','waHero','waAbout'].forEach(id=>$(id).href=wa);
  $('yt').href=$('ytAbout').href=links.yt||'#contacto';$('fb').href=links.fb||'#contacto';
  $('ytInput').value=links.yt||'';$('waInput').value=links.wa||'';$('fbInput').value=links.fb||'';
- if(session)$('loginState').textContent='Sesión abierta: '+(session.user?.email||'Arlen');
+ const dentro=!!(session&&session.access_token);
+ $('authBox').style.display=dentro?'none':'block';
+ $('sessionBox').style.display=dentro?'block':'none';
+ if(dentro)$('sessionState').textContent='Sesión guardada: '+(session.user?.email||'Arlen');
+ if(!$('adminEmail').value)$('adminEmail').value=localStorage.getItem('arlen_correo')||ARLEN_EMAIL;
  $('statObras').textContent=paintings.length;
  $('statDisp').textContent=paintings.filter(p=>p.status!=='vendido').length;
  const feat=paintings.find(p=>p.status!=='vendido')||paintings[0];
@@ -238,9 +260,25 @@ function openModal(i){const p=paintings[i];if(!p)return;
 function closeModal(){$('modal').classList.remove('open');document.body.style.overflow=''}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 function toggleAdmin(){$('admin').classList.toggle('open');if($('admin').classList.contains('open'))$('admin').scrollIntoView({behavior:'smooth'})}
-function needLogin(){if(!session){alert('Primero entra con el correo y la contraseña de Arlen.');return true}return false}
-async function login(){try{session=await api('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:$('adminEmail').value.trim(),password:$('adminPass').value})});localStorage.setItem('arlen_sesion',JSON.stringify(session));render();alert('Bienvenido, Arlen')}catch(e){alert('No se pudo entrar: '+e.message)}}
-function logout(){session=null;localStorage.removeItem('arlen_sesion');$('loginState').textContent='Sesión cerrada';render()}
+function needLogin(){if(!session||!session.access_token){alert('Primero crea tu cuenta (una sola vez) o entra con tu correo y contraseña, Arlen.');return true}return false}
+async function registerOnce(){ // Registro único de Arlen; después la sesión queda guardada en su teléfono.
+ const email=$('adminEmail').value.trim().toLowerCase(),pass=$('adminPass').value,pass2=$('adminPass2').value;
+ if(email!==ARLEN_EMAIL){alert('Este panel es solo de Arlen: usa su correo '+ARLEN_EMAIL);return}
+ if(pass.length<6){alert('La contraseña debe tener al menos 6 caracteres.');return}
+ if(pass!==pass2){alert('Las dos contraseñas no coinciden. Escríbelas igual.');return}
+ try{
+  const s=await api('/auth/v1/signup',{method:'POST',body:JSON.stringify({email,password:pass})});
+  if(s&&s.access_token){saveSession(s)}
+  else{const s2=await api('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email,password:pass})});saveSession(s2)}
+  $('adminPass').value=$('adminPass2').value='';render();
+  alert('Listo, Arlen: ya quedaste registrado. En este teléfono entrarás directo al panel, sin registrarte otra vez.');
+ }catch(e){
+  if(/already|registered|exists/i.test(e.message))alert('Ese correo ya está registrado. Toca «Ya tengo cuenta · entrar» con tu contraseña.');
+  else alert('No se pudo crear la cuenta: '+e.message);
+ }
+}
+async function login(){try{const s=await api('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:$('adminEmail').value.trim().toLowerCase(),password:$('adminPass').value})});saveSession(s);$('adminPass').value=$('adminPass2').value='';render();alert('Bienvenido, Arlen. Tu sesión queda guardada en este teléfono.')}catch(e){alert('No se pudo entrar: '+e.message+'\nSi es tu primera vez, toca «Crear mi cuenta · una sola vez».')}}
+function logout(){if(!confirm('¿Cerrar sesión en este teléfono? Para volver a entrar usarás tu correo y contraseña (no tienes que registrarte otra vez).'))return;saveSession(null);render()}
 async function uploadPhoto(file){const name=Date.now()+'-'+file.name.replace(/[^\w.\-]+/g,'_');const r=await fetch(SUPABASE_URL+'/storage/v1/object/cuadros/'+name,{method:'POST',headers:{'apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+session.access_token,'Content-Type':file.type||'image/jpeg'},body:file});if(!r.ok)throw new Error('No se pudo subir la foto ('+r.status+')');return SUPABASE_URL+'/storage/v1/object/public/cuadros/'+name}
 async function addPainting(){if(needLogin())return;const t=$('title').value.trim(),pr=$('price').value.trim();if(!t||!pr){alert('Pon título y precio');return}
  try{let img='';if($('photo').files[0])img=await uploadPhoto($('photo').files[0]);
